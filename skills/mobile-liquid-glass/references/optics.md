@@ -1,0 +1,7 @@
+# Optical material
+
+Glass should communicate depth through sampled scene distortion. Keep the interior largely clear; shape-dependent surface slope bends the image toward/away from the edge. A rounded-box signed distance function identifies the interior and rim. Compute a smooth edge bump and its outward normal; sample the real background at UV + normal × slope × displacement / sceneSize. Slight channel separation near the rim is optional; large saturated rainbow halos are not. Add directional specular rim highlights, restrained tint, and soft shadow. Use consistent light direction across controls.
+
+Render in device-independent positions, then map into the texture with actual dimensions and coordinate orientation. Clamp texture samples near scene boundaries. Capture or render a background explicitly, not the glass and text itself, avoiding feedback. In layered composition, foreground labels are rendered after refraction. Keep code paths named optical, native, frost, solid.
+
+A test grid crossing the lens should bend noticeably near the edge while retaining a clear center. Moving the backdrop must produce corresponding changing optical samples. Animated opacity and blur alone do not pass. A white rim does not establish optical refraction. With transparency disabled, use an opaque material with strong contrast and no distortion; with reduced motion, remove spring overshoot and nonessential transitions.
